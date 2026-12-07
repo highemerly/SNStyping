@@ -1206,3 +1206,33 @@ kbd {
 .ghost-done-badge { color: var(--ok); font-weight: 700; }
 
 .ghost-file-label input[type='file'] { font-size: 0.8rem; color: var(--muted); }
+
+/* ---- プライバシーポリシー(/privacy) ---- */
+/* 読み物のページ。ゲーム画面と違い、左寄せ・行間広めで長文を読ませる */
+.legal { line-height: 1.8; }
+.legal h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+.legal h2 { font-size: 1.3rem; margin: 2.2rem 0 0.8rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+.legal h3 { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
+.legal p { margin: 0.6rem 0; }
+.legal ul { margin: 0.6rem 0 0.6rem 1.5rem; }
+.legal a { color: var(--accent); overflow-wrap: anywhere; }
+.legal .legal-purpose { color: var(--muted); }
+.legal .legal-date { color: var(--muted); font-size: 0.9rem; margin-top: 2rem; }
+/* 狭い画面では表だけを横に流す(本文ごと横スクロールさせない) */
+.legal-table-wrap { overflow-x: auto; margin: 0.8rem 0; }
+.legal-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.legal-table th, .legal-table td { border: 1px solid var(--border); padding: 0.45rem 0.8rem; text-align: left; vertical-align: top; }
+.legal-table thead th { background: var(--panel); font-weight: 600; }
+.legal-table tbody th { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 400; white-space: nowrap; }
+/* <a> で置いた「設定」風のリンク(ホームのメニュー行・ポリシーの戻るリンク) */
+a.settings-link { background: var(--btn-bg); border-radius: 10px; text-decoration: none; }
+
+/* 画面には出さず、読み上げにだけ渡す */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ホーム最下部のリンク(プライバシーポリシー) */
+.home-footer { text-align: center; margin-top: 1.5rem; font-size: 0.85rem; }
+.home-footer a { color: var(--muted); }

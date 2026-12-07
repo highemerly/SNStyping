@@ -3,7 +3,7 @@
 // 自分の辞書の削除ページ。投稿フローとは分離して分かりやすくする。
 //   1. 本人確認(VerifyStep)
 //   2. 削除PRを作成(あなたのレビュー後にアプリ配信から除外)
-// ランキングは消さない・gitの履歴には残る旨を明示する。
+// gitの履歴には残る旨を明示する。
 
 import { useCallback, useState } from 'react';
 import VerifyStep from '../VerifyStep';
@@ -61,7 +61,6 @@ export default function DeletePage() {
               削除を申請します。管理者が確認したあと、アプリから取り除かれます(数分〜10分で反映)。
             </p>
             <ul className="info-note" style={{ lineHeight: 1.9, paddingLeft: '1.2rem' }}>
-              <li>ランキングは残ります(過去の記録は消えません)。</li>
               <li>公開gitの履歴には残ります(完全消去はできません)。</li>
             </ul>
             {error && <p className="error-note">{error}</p>}

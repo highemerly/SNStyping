@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test';
 import { WORKER_URL } from '../playwright.config';
 
-const PAGES = ['/', '/solo', '/online', '/ghost', '/stats', '/contribute'];
+const PAGES = ['/', '/solo', '/online', '/ghost', '/stats', '/contribute', '/privacy'];
 
 for (const path of PAGES) {
   test(`page ${path} loads without errors`, async ({ page }) => {
@@ -20,6 +20,29 @@ for (const path of PAGES) {
     expect(errors).toEqual([]);
   });
 }
+
+test('home links to the privacy policy', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'プライバシーポリシー' }).click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'プライバシーポリシー' })).toBeVisible();
+});
+
+// スマホ判定のゲートは遊ぶ画面だけ。ポリシーはスマホでも読めないといけない
+test.describe('on a phone', () => {
+  test.use({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148' });
+
+  test('the privacy policy is not hidden by the mobile gate', async ({ page }) => {
+    await page.goto('/privacy');
+    await expect(page.getByRole('heading', { level: 1, name: 'プライバシーポリシー' })).toBeVisible();
+    await expect(page.getByTestId('mobile-proceed')).toHaveCount(0);
+  });
+
+  test('the home page still shows the mobile gate', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByTestId('mobile-proceed')).toBeVisible();
+  });
+});
 
 test('solo page reads the dictionary catalog from NEXT_PUBLIC_DICT_BASE_URL', async ({ page }) => {
   await page.goto('/solo');

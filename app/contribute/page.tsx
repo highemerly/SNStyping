@@ -7,6 +7,7 @@
 // 削除は別ページ(/contribute/delete)。
 
 import { useCallback, useRef, useState } from 'react';
+import Link from 'next/link';
 import { parseKana, normalizeReading } from '@/lib/engine/romaji';
 import { createUnidicReader, DICT_SIZE_MB, type UnidicReader } from '@/lib/sns/reading-client';
 import VerifyStep from './VerifyStep';
@@ -251,6 +252,7 @@ export default function ContributePage() {
         </div>
         <p className="info-note">
           Mastodonの自分の公開投稿を snstyping のタイピング辞書に申請できます。申請後、管理者の承認を得て反映されます。
+          申請した内容は、アカウントと一緒に公開されます。取り扱いは<Link href="/privacy">プライバシーポリシー</Link>をご覧ください。
         </p>
         <ol className="steps">
           {[

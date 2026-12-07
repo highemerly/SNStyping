@@ -5,6 +5,7 @@
 // キーボードでも選べる: 1=ソロ / 2=ゴースト / 3=オンライン / s=設定。
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import SettingsModal from '@/components/SettingsModal';
 
@@ -90,6 +91,9 @@ export default function HomePage() {
           ✎ 自分の投稿を載せる
         </button>
       </div>
+      <p className="home-footer">
+        <Link href="/privacy">プライバシーポリシー</Link>
+      </p>
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </main>
   );

@@ -1,5 +1,4 @@
 // 本人確認済みユーザーが自分の辞書ファイルの削除PRを作る。
-// concept: 削除してもランキングは消さない(id+version のランキングはそのまま残る)。
 // 注意: アプリ配信からは消えるが、公開gitの履歴には残る(UIで明示する)。
 
 import { NextResponse } from 'next/server';
@@ -54,7 +53,6 @@ export async function POST() {
         `本人確認済みユーザー ${acctCode} による削除依頼。`,
         '',
         '- アプリ配信からは除外されます(マージ後、数分〜10分で反映)。',
-        '- ランキングは維持します(id+version の記録は残す方針)。',
       ].join('\n'),
     });
     return NextResponse.json({ prUrl });

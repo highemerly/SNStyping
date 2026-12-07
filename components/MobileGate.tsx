@@ -6,8 +6,12 @@
 // localStorage に保存して以後はゲートを出さない。
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 const OVERRIDE_KEY = 'snstyping:mobile-override';
+
+// スマホでも読めないといけないページ(遊ぶ画面ではないもの)。ゲートを出さない。
+const UNGATED_PATHS = new Set(['/privacy']);
 
 const isMobileUa = (ua: string) => /Android|iPhone|iPad|iPod|Mobile|IEMobile|Opera Mini/i.test(ua);
 
@@ -39,7 +43,9 @@ export default function MobileGate({ children }: { children: React.ReactNode }) 
     setBlocked(false);
   };
 
-  if (blocked) {
+  const pathname = usePathname();
+
+  if (blocked && !UNGATED_PATHS.has(pathname)) {
     return (
       <main className="app">
         <section className="screen-box">

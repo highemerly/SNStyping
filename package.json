@@ -21,7 +21,7 @@
   "devDependencies": {
     "@playwright/test": "1.66.0",
     "@types/node": "^25.9.13",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "kuromoji": "^0.1.2",
     "typescript": "^5.9.3",
